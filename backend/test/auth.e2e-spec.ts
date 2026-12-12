@@ -1,4 +1,4 @@
-import * as request from 'supertest';
+import request from 'supertest';
 import { createTestApp, resetDatabase, TestContext } from './helpers/test-app';
 
 describe('Auth API (e2e)', () => {

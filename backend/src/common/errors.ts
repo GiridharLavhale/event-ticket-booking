@@ -25,3 +25,14 @@ export class DuplicateEmailError extends ConflictError {
 export class InvalidCredentialsError extends UnauthorizedError {
   constructor() { super('Invalid email or password'); }
 }
+
+// ---- Events -----------------------------------------------------------
+export class EventNotFoundError extends NotFoundError {
+  constructor() { super('Event not found'); }
+}
+export class DuplicateEventCodeError extends ConflictError {
+  constructor(code: string) { super(`An event with code "${code}" already exists`); }
+}
+export class EventHasBookingsError extends ConflictError {
+  constructor() { super('Event has confirmed bookings and cannot be deleted'); }
+}

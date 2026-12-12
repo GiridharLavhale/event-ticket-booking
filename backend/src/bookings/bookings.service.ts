@@ -11,6 +11,7 @@ import {
   NotBookingOwnerError,
 } from '../common/errors';
 import { calculateTotalMinor } from '../common/money';
+import { Event } from '../events/event.model';
 import { EventRepository } from '../events/event.repository';
 import { Booking, BookingView } from './booking.model';
 import { BookingRepository } from './booking.repository';
@@ -30,8 +31,7 @@ export class BookingsService {
     if (!event) throw new EventNotFoundError();
 
     const now = this.clock.now();
-    if (event.startsAt <= now) throw new EventAlreadyStartedError();
-    if (tickets > event.seatsAvailable) throw new InsufficientSeatsError(event.seatsAvailable);
+    this.assertBookable(event, tickets, now);
 
     // The repository re-checks seats atomically, so two concurrent bookings can never oversell.
     const booking = await this.bookings.reserveAndCreate({
@@ -44,6 +44,12 @@ export class BookingsService {
     });
     if (!booking) throw new InsufficientSeatsError(0);
     return booking;
+  }
+
+  /** A booking is possible only before the event starts and while enough seats remain. */
+  private assertBookable(event: Event, tickets: number, now: Date): void {
+    if (event.startsAt <= now) throw new EventAlreadyStartedError();
+    if (tickets > event.seatsAvailable) throw new InsufficientSeatsError(event.seatsAvailable);
   }
 
   async cancel(userId: string, bookingId: string): Promise<Booking> {

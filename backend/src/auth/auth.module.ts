@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { loadConfig } from '../config/app-config';
+import { AdminSeeder, ADMIN_SEED_CONFIG } from './admin-seeder';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
@@ -25,6 +26,8 @@ import { UserRepository } from './user.repository';
   controllers: [AuthController],
   providers: [
     AuthService,
+    AdminSeeder,
+    { provide: ADMIN_SEED_CONFIG, useFactory: () => loadConfig().admin },
     { provide: UserRepository, useClass: TypeOrmUserRepository },
     { provide: PasswordHasher, useFactory: () => new BcryptPasswordHasher(loadConfig().bcryptRounds) },
     // Both guards are global; JwtAuthGuard must be registered first.

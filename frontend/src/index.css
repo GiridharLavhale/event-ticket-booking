@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* Design tokens: a cool paper background, midnight ink and an ultraviolet action colour. */
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #eef1f6;
+  --color-ticket: #ffffff;
+  --color-ink: #121a33;
+  --color-muted: #5b6480;
+  --color-line: #d5dbe8;
+  --color-action: #5b3df5;
+  --color-action-dark: #4529d6;
+  --color-marigold: #ffb400;
+  --color-danger: #b42318;
+  --color-ok: #067647;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); min-height: 100vh; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* The ticket: main section + tear-off stub separated by a perforated line with two notches. */
+.ticket { position: relative; display: flex; flex-direction: column; background: var(--color-ticket);
+  border: 1px solid var(--color-line); border-radius: 1rem; }
+.ticket-main { flex: 1; padding: 1.25rem 1.5rem; min-width: 0; }
+.ticket-stub { position: relative; padding: 1.25rem 1.5rem; border-top: 2px dashed var(--color-line);
+  display: flex; flex-direction: column; gap: 0.75rem; justify-content: space-between; }
+.ticket-stub::before, .ticket-stub::after { content: ''; position: absolute; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--color-paper); }
+.ticket-stub::before { top: -12px; left: -11px; }
+.ticket-stub::after { top: -12px; right: -11px; }
+@media (min-width: 640px) {
+  .ticket { flex-direction: row; }
+  .ticket-stub { width: 14rem; border-top: 0; border-left: 2px dashed var(--color-line); }
+  .ticket-stub::before { top: -11px; left: -12px; }
+  .ticket-stub::after { top: auto; bottom: -11px; left: -12px; right: auto; }
+}

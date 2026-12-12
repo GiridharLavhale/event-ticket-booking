@@ -36,3 +36,28 @@ export class DuplicateEventCodeError extends ConflictError {
 export class EventHasBookingsError extends ConflictError {
   constructor() { super('Event has confirmed bookings and cannot be deleted'); }
 }
+
+// ---- Bookings ---------------------------------------------------------
+export class InvalidTicketCountError extends ValidationError {
+  constructor() { super('tickets must be a whole number of at least 1'); }
+}
+export class InsufficientSeatsError extends ConflictError {
+  constructor(available: number) {
+    super(available === 0 ? 'Event is sold out' : `Only ${available} seat(s) available`);
+  }
+}
+export class EventAlreadyStartedError extends ConflictError {
+  constructor() { super('Event has already started'); }
+}
+export class BookingNotFoundError extends NotFoundError {
+  constructor() { super('Booking not found'); }
+}
+export class NotBookingOwnerError extends ForbiddenError {
+  constructor() { super('You can only cancel your own bookings'); }
+}
+export class BookingAlreadyCancelledError extends ConflictError {
+  constructor() { super('Booking is already cancelled'); }
+}
+export class CancellationWindowClosedError extends ConflictError {
+  constructor() { super('Booking cannot be cancelled after the event has started'); }
+}

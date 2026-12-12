@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
+import { EventsModule } from './events/events.module';
 import { loadConfig } from './config/app-config';
 
 @Module({
@@ -17,6 +18,7 @@ import { loadConfig } from './config/app-config';
     }),
     CommonModule,
     AuthModule,
+    EventsModule,
   ],
 })
 export class AppModule {}

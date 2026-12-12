@@ -38,7 +38,10 @@
       "!src/main.ts",
       "!src/**/*.module.ts"
     ],
-    "coverageDirectory": "coverage"
+    "coverageDirectory": "coverage",
+    "setupFiles": [
+      "<rootDir>/test/setup-env.ts"
+    ]
   },
   "dependencies": {
     "@nestjs/common": "^10.4.22",

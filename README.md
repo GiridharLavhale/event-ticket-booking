@@ -141,15 +141,41 @@ cd frontend && npm test            # 50 tests: Vitest + React Testing Library
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` after running the app (the file names below are what this README links to).
+### Normal user
 
-| Events dashboard | Book dialog |
+| Login page | User signed in |
 |---|---|
-| ![Events dashboard](docs/screenshots/events.png) | ![Book dialog](docs/screenshots/book-dialog.png) |
+| ![Login page](docs/screenshots/Login.png) | ![User login](docs/screenshots/User-Login.png) |
 
-| My bookings | Admin – manage events |
+| Wrong email or password | Events dashboard with search and filters |
 |---|---|
-| ![My bookings](docs/screenshots/my-bookings.png) | ![Admin](docs/screenshots/admin.png) |
+| ![Invalid user id or password](docs/screenshots/Invalid-Userid-Pass.png) | ![User dashboard with search and filters](docs/screenshots/User-Dashboard-Search-Filter.png) |
+
+| Booking seats | Sold-out event (Book button disabled) |
+|---|---|
+| ![Booking seats](docs/screenshots/Booking-seat.png) | ![Sold-out event](docs/screenshots/Sold-Out-Events-Tickets.png) |
+
+| My bookings | Cancelling a booking |
+|---|---|
+| ![My bookings](docs/screenshots/My-Booking.png) | ![Cancel booking](docs/screenshots/Booking-Cancel.png) |
+
+| Cancellation success |  |
+|---|---|
+| ![Cancellation success](docs/screenshots/Booking-Cancelation-Success.png) |  |
+
+### Admin
+
+| Admin login | Admin dashboard |
+|---|---|
+| ![Admin login](docs/screenshots/Admin-login.png) | ![Admin dashboard](docs/screenshots/Admin-Dashboard.png) |
+
+| Manage events | Add event with date and time |
+|---|---|
+| ![Manage events](docs/screenshots/Admin-Manage-Events.png) | ![Add event](docs/screenshots/Add-Event-With-Date.png) |
+
+| Add seats to an event |  |
+|---|---|
+| ![Add seats](docs/screenshots/Add-Seats-More.png) |  |
 
 ## My AI Usage
 

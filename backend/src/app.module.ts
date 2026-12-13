@@ -14,7 +14,7 @@ import { loadConfig } from './config/app-config';
         url: loadConfig().databaseUrl,
         autoLoadEntities: true,
         // Convenient for this kata; use migrations for a real production rollout.
-        synchronize: true,
+        synchronize: process.env.NODE_ENV !== 'production',
       }),
     }),
     CommonModule,

@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "module": "commonjs",
@@ -9,7 +10,6 @@
     "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "sourceMap": true
   },
   "include": ["src", "test"]

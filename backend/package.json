@@ -5,13 +5,13 @@
   "description": "REST API for the Event Ticket Booking System (NestJS + TypeORM + PostgreSQL)",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/main.js",
-    "start:dev": "ts-node src/main.ts",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "node --env-file-if-exists=.env -r ts-node/register src/main.ts",
     "test": "jest --runInBand",
     "test:unit": "jest --runInBand --testPathPattern 'src/.*\\.spec\\.ts$'",
     "test:e2e": "jest --runInBand --testPathPattern 'test/.*\\.e2e-spec\\.ts$'",
     "test:cov": "jest --runInBand --coverage",
-    "seed:demo": "ts-node scripts/seed-demo.ts"
+    "seed:demo": "node --env-file-if-exists=.env -r ts-node/register scripts/seed-demo.ts"
   },
   "jest": {
     "moduleFileExtensions": [

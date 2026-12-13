@@ -10,11 +10,21 @@ async function bootstrap(): Promise<void> {
 
   configureApp(app);
 
+  const allowedOrigins = [
+    'http://localhost:5173',
+    'https://event-ticket-booking-nine-beta.vercel.app',
+    'https://event-ticket-booking-git-main-patil14.vercel.app',
+  ];
+
   app.enableCors({
-    origin: [
-      'http://localhost:5173',
-      'https://event-ticket-booking-nine-beta.vercel.app',
-    ],
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. server-to-server).
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS blocked for origin: ${origin}`), false);
+      }
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],

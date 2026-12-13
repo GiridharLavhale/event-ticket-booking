@@ -1,0 +1,27 @@
+[33md7a0a5c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m docs: README with setup, API reference, business rules, test report and AI usage
+[33m33dea82[m chore: add Docker setup, nginx proxy, env examples and demo-data seeding script
+[33m4839605[m feat(frontend): API client, auth, routing, events/bookings/admin pages with tests
+[33m31b225f[m feat(frontend): EventCard, BookModal, BookingCard and Modal components (green)
+[33m38cc797[m test(frontend): EventCard, BookModal and BookingCard behaviours from the brief (red)
+[33m3d8e124[m feat(frontend): API types, booking-availability rules and formatting helpers (green)
+[33m4d0e4bd[m test(frontend): booking-availability rules and formatting helpers (red)
+[33m366523a[m chore(frontend): scaffold React + Vite + Tailwind + Vitest with design tokens
+[33m8d97680[m refactor(bookings): extract assertBookable to keep book() readable
+[33m60bc03f[m feat(auth): seed the first admin from environment variables (green)
+[33m8e4e6fa[m test(auth): admin seeding from environment configuration (red)
+[33m0dfb2ec[m feat(bookings): implement atomic seat reservation, cancellation and booking endpoints (green)
+[33m5fb48db[m test(bookings): e2e specs for booking, cancellation, concurrency and listing (red)
+[33mf3ab6bd[m feat(events): add Event/Booking entities, Postgres repository, DTOs and EventsController (green)
+[33m0863836[m test(events): e2e specs for event CRUD, search filters and add-seats (red)
+[33m7514bbb[m feat(auth): wire AppModule, Postgres user repository, JWT and role guards, auth controller (green)
+[33m6b92024[m test(auth): e2e specs for register and login against real Postgres (red)
+[33mf55ccf9[m feat(bookings): implement BookingsService booking, cancellation and listing rules (green)
+[33md963fa4[m test(bookings): booking and cancellation business rules (red)
+[33m516f27e[m feat(events): implement EventsService with unique codes, search validation and seat top-ups (green)
+[33m13654ee[m test(events): EventsService rules for create, search, update, delete, add-seats (red)
+[33m68ca9a7[m feat(auth): implement AuthService register/login with hashed passwords and JWT (green)
+[33mf6bd97d[m test(auth): register and login behaviours for AuthService (red)
+[33m62f40e0[m feat: add money helpers using integer minor units (green)
+[33m1192bc1[m test: money helpers convert major/minor units and compute totals (red)
+[33m4954763[m chore(backend): scaffold NestJS + TypeScript + Jest project
+[33m7c24447[m chore: initialise repository with commit helper and prompts folder

@@ -12,9 +12,9 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
         <h1 className="mt-6 text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
         <p className="mt-4 max-w-md text-lg text-muted">{subtitle}</p>
       </div>
-      <div className="ticket p-6">
-        <div className="w-full">{children}</div>
-        <p className="mt-6 text-sm text-muted">{footer}</p>
+        <div className="rounded-2xl border border-line bg-ticket p-6 sm:p-8">
+        {children}
+        <p className="mt-6 border-t border-dashed border-line pt-4 text-sm text-muted">{footer}</p>
       </div>
     </div>
   );
